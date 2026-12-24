@@ -9,10 +9,13 @@ jobs:
         run: |
           cat .github/patch-parts/part-*.txt | base64 -d > core-ai-v0.4-patch.zip
           unzip -t jarvis.zip
+          unzip -t core-ai-v0.3-patch.zip
           unzip -t core-ai-v0.4-patch.zip
       - name: Ekstrak project dasar
         run: unzip -o jarvis.zip
-      - name: Terapkan Core AI v0.4
+      - name: Terapkan fitur Core AI v0.3
+        run: unzip -o core-ai-v0.3-patch.zip
+      - name: Terapkan Smart Hearing Core AI v0.4
         run: unzip -o core-ai-v0.4-patch.zip
       - name: Unduh library dan model suara offline
         run: |
