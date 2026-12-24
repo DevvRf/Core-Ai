@@ -5,8 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validasi arsip sumber
+      - name: Rekonstruksi arsip patch dari potongan teks
         run: |
+          cat .github/patch-parts/part-*.txt | base64 -d > core-ai-v0.4-patch.zip
           unzip -t jarvis.zip
           unzip -t core-ai-v0.4-patch.zip
       - name: Ekstrak project dasar
