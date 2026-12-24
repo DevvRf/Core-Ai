@@ -1,15 +1,19 @@
-name: Build Core AI APK
+name: Build Core AI v0.4 APK
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validasi arsip sumber
+        run: |
+          unzip -t jarvis.zip
+          unzip -t core-ai-v0.4-patch.zip
       - name: Ekstrak project dasar
         run: unzip -o jarvis.zip
-      - name: Terapkan update Core AI v0.3
-        run: unzip -o core-ai-v0.3-patch.zip
-      - name: Unduh library dan model suara
+      - name: Terapkan Core AI v0.4
+        run: unzip -o core-ai-v0.4-patch.zip
+      - name: Unduh library dan model suara offline
         run: |
           S=https://github.com/k2-fsa/sherpa-onnx/releases/download
           A=app/src/main/assets/models
@@ -32,5 +36,5 @@ jobs:
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: core-ai-v0.3-apk
+          name: core-ai-v0.4-apk
           path: app/build/outputs/apk/debug/app-debug.apk
